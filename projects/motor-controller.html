@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STM32 motor speed controller · Pranav Tirumalai</title>
+  <meta name="description" content="Register-level C on an STM32, a PWM surprise, and a proportional speed loop.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Pranav Tirumalai</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../music.html">Music</a>
+      <a href="../sports.html">Sports</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">← All projects</a></p>
+    <div class="page-head">
+      <h1>STM32 motor speed controller</h1>
+      <ul class="chips"><li>Self-initiated</li><li>Aug 13 – Sep 3, 2026</li><li>STM32F411 (Nucleo-64)</li><li>Register-level C, no HAL</li><li>34:1 gearmotor + encoder</li><li>L298N driver</li><li>Logic analyzer · multimeter</li></ul>
+    </div>
+    <dl class="wdl">
+      <div><dt>What it was</dt><dd>A speed controller for a small geared motor, written in register-level C on an STM32. I started it on my own, three weeks before Stanford, as the first step toward a machine that measures how stiff my mridangam's drum head is.</dd></div>
+      <div><dt>What I did</dt><dd>Everything: wiring, firmware, tests and data. I brought up one piece at a time (timer, PWM, encoder, speed), then closed a proportional speed loop. School got busy and the project paused after that first milestone.</dd></div>
+      <div><dt>What I learned</dt><dd>Check which part really sets the limit: it was the motor, not the gearbox. PWM frequency changed the motor's behavior as much as duty did. And it gave me a head start in ME218 and at Skylark.</dd></div>
+    </dl>
+    <div class="hero two">
+      <figure><img src="../files/media/motor-controller/rig.jpg" alt="Geared DC motor clamped to a black aluminum bracket, wired to an L298N driver board and an STM32 Nucleo on a breadboard, with a multimeter behind it."><figcaption>The bench on Aug 30: Nucleo, L298N driver, and the motor on its bracket.</figcaption></figure>
+      <figure><video controls preload="none" playsinline poster="../files/media/motor-controller/speed-test-poster.jpg"><source src="../files/media/motor-controller/speed-test.mp4" type="video/mp4"></video><figcaption>Speed test: encoder counts in the terminal, decoded signals in PulseView, motor on the right. Sound is the motor.</figcaption></figure>
+    </div>
+
+    <section>
+      <h2>Step by step</h2>
+      <p class="sub">I checked each piece with a second measurement before moving on.</p>
+      <ol class="steps">
+        <li><div class="txt"><h3>Registers, not libraries</h3><p>Blink, serial printing and a timer interrupt, written straight to the STM32's registers. The timer was checked against a stopwatch: 16 MHz confirmed.</p></div></li>
+        <li><img src="../files/media/motor-controller/stall-test.jpg" alt="Arduino, breadboard and L298N driver with the motor shaft clamped in locking pliers." loading="lazy"><div class="txt"><h3>Test the driver before trusting it</h3><p>Stalled the motor with locking pliers on a salvaged L298N: ~1.4 A for 60 s, chip stayed cool. Kept it and spent $0.</p></div></li>
+        <li><div class="txt"><h3>First motion</h3><p>PWM out of the Nucleo. At low duty the motor only whined. A logic analyzer showed the duty was right, so the cause was elsewhere (see below).</p></div></li>
+        <li><img src="../files/media/motor-controller/encoder-bench.jpg" alt="Monitor showing a serial terminal and logic-analyzer traces, with the motor bench in front." loading="lazy"><div class="txt"><h3>Count the encoder two ways</h3><p>1,632.7 counts per output turn. My UART count and PulseView's quadrature decoder agreed, in both directions.</p></div></li>
+        <li><div class="txt"><h3>Measure speed</h3><p>A 1 kHz timer interrupt turns counts into speed. Full duty held ~20.8 rad/s (199 RPM) for a minute.</p></div></li>
+        <li><div class="txt"><h3>Map the motor, then close the loop</h3><p>Swept duty against speed, used the slope to pick a starting gain, then stepped the proportional gain up.</p></div></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>The surprise: frequency mattered as much as duty</h2>
+      <div class="split wide-left">
+        <figure class="plot"><img src="../files/media/motor-controller/plant-sweep.png" alt="Line chart of motor speed against duty cycle at 500 Hz, 1 kHz and 5 kHz PWM. At 50% duty the motor runs about 3 rad/s at 5 kHz, 14 at 1 kHz and 17 at 500 Hz. All three meet near 21 rad/s at full duty." loading="lazy"><figcaption>Same motor, same supply, same duty. Only the PWM frequency changes.</figcaption></figure>
+        <div>
+          <ul class="tight">
+            <li>At 50% duty: <b>~3 rad/s at 5 kHz</b>, ~14 at 1 kHz, ~17 at 500 Hz.</li>
+            <li>The 3.3 V logic level was checked against the L298 datasheet and ruled out.</li>
+            <li>Two possible causes: a slow PWM lets current rise further each pulse and break static friction, or the driver's slow transistors lose more at high frequency.</li>
+            <li>My data couldn't separate the two. That needs a current probe I don't have.</li>
+            <li>I chose 5 kHz anyway: it's the straightest curve over the range I control in (R² 0.96).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Closing the loop</h2>
+      <p class="sub">Proportional control only, gain doubled each run. Target: 10.5 rad/s, half of top speed.</p>
+      <figure class="plot"><img src="../files/media/motor-controller/kp-sweep.png" alt="Five small step-response plots. As the proportional gain doubles from 0.021 to 0.341, the motor settles at 4.1, 6.0, 7.7, 8.9 and 10.3 rad/s against a 10.5 target. The last run overshoots to about 14.5 and keeps oscillating." loading="lazy"><figcaption>Logged over serial on Sep 3 and plotted with my own Python script.</figcaption></figure>
+      <ul class="tight">
+        <li>Each doubling closes more of the gap, as proportional-only control should: some error is always left over.</li>
+        <li>At the highest gain it gets within 2%, but overshoots 38% and the duty chatters on and off. It never settles.</li>
+        <li>Next would have been integral control.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Notes from the bench</h2>
+      <details><summary>The first spec I trusted wasn't the limit</summary><div class="inner">
+        <p>The plan assumed the gearbox (0.78 N·m) limited how hard the arm could push: about 39 N. The motor's own stall torque is lower, 0.46 N·m, so the motor was always the limit.</p>
+        <p>Scaling by the voltage the motor actually got at stall (8.75 of 12 V) gives ~0.34 N·m, or <b>~17 N</b> at a 20 mm arm. Less than half the original number, caught before any parts were sized to it.</p>
+      </div></details>
+      <details><summary>Where the voltage went</summary><div class="inner">
+        <p>Measured point by point at stall: the supply sagged 0.23 V, but breadboard and jumper wires lost another 0.58 V before the driver. The driver itself dropped 2.75 V.</p>
+      </div></details>
+      <details><summary>Questions I wrote down along the way</summary><div class="inner">
+        <ul class="tight">
+          <li>"What is the exact relationship between a register and a memory address?"</li>
+          <li>"Why does a write to ODR get lost when an interrupt fires, but not a write to BSRR?"</li>
+          <li>"Does RPM scale linearly with duty?" (It doesn't. See the chart above.)</li>
+        </ul>
+      </div></details>
+      <figure style="margin-top:16px"><video controls preload="none" playsinline poster="../files/media/motor-controller/stall-test-poster.jpg" style="max-height:420px;width:auto;margin:0 auto"><source src="../files/media/motor-controller/stall-test.mp4" type="video/mp4"></video><figcaption>Driver check on the Arduino: current readings with the motor running and stalled.</figcaption></figure>
+    </section>
+
+    <section>
+      <h2>The bigger plan</h2>
+      <p class="sub">I started this to teach myself building, mechatronics and robotics outside of class. The long-term idea: the motor swings a short arm with a force sensor on its tip, and from how far it turns and how hard it pushes, the machine measures how stiff my mridangam's drum head is.</p>
+      <ul class="tight">
+        <li>Four milestones: hold a speed, trust the force sensor, move the arm safely, push with a commanded force.</li>
+        <li>This page covers the first one. Then the quarter started and I paused it, but what I learned carried straight into ME218 and Skylark.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Pranav Tirumalai</span>
+    <span><a href="mailto:patiruma@gmail.com">patiruma@gmail.com</a> · <a href="https://www.linkedin.com/in/pranav-tirumalai" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+  </div>
+</footer>
+</body>
+</html>

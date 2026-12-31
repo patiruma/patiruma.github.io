@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Synthetic long bone · Pranav Tirumalai</title>
+  <meta name="description" content="A 3D-printed synthetic long bone with a honeycomb core, designed with FEA for a 3-point bend test.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Pranav Tirumalai</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../music.html">Music</a>
+      <a href="../sports.html">Sports</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">← All projects</a></p>
+    <div class="page-head">
+      <h1>Synthetic long bone</h1>
+      <ul class="chips"><li>BIM 177, UC Davis</li><li>2024</li><li>Solo</li><li>SolidWorks · FEA · SLA printing</li></ul>
+    </div>
+    <dl class="wdl">
+      <div><dt>What it was</dt><dd>A class competition: design a 3D-printed (SLA resin) bone that survives a 3-point bend test at a target load, with fluid channels running through it, using as little material as possible.</dd></div>
+      <div><dt>What I did</dt><dd>Designed an oval shaft with a honeycomb core modeled on spongy bone, then tuned it over three prototypes with SolidWorks FEA and optimization studies, and set up the print.</dd></div>
+      <div><dt>What I learned</dt><dd>Wall thickness mattered more than shape. And rebuilding the CAD with fewer features made every later change faster and less error-prone.</dd></div>
+    </dl>
+    <div class="split">
+      <figure class="plot"><img src="../files/media/long-bone/render.jpg" alt="Render of the final long bone: a slender shaft with wider ends." style="object-fit:contain;background:#fff"><figcaption>The final design (render of my CAD).</figcaption></figure>
+      <ul class="tight">
+        <li>Target load 500 N, tested to 5 mm deflection or failure.</li>
+        <li>FEA: about 1.8 mm deflection at the target load; mass 21.5 g against a 20 g goal.</li>
+        <li>Lofts at the shaft-to-end joints fixed the weak spots there.</li>
+        <li>Printed upright with supports only at the base, which saved resin and time.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Pranav Tirumalai</span>
+    <span><a href="mailto:patiruma@gmail.com">patiruma@gmail.com</a> · <a href="https://www.linkedin.com/in/pranav-tirumalai" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+  </div>
+</footer>
+</body>
+</html>

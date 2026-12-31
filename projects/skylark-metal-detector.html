@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metal detector for a humanoid · Pranav Tirumalai</title>
+  <meta name="description" content="An interface that lets a humanoid robot use a hobby metal detector.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Pranav Tirumalai</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../music.html">Music</a>
+      <a href="../sports.html">Sports</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">← All projects</a></p>
+    <div class="page-head">
+      <h1>Metal detector for a humanoid</h1>
+      <ul class="chips"><li>Skylark Robotics</li><li>Nov 2026 – present</li><li>ESP32</li><li>Signal conditioning</li></ul>
+    </div>
+    <dl class="wdl">
+      <div><dt>What it was</dt><dd>Skylark Robotics builds humanoid robots. They wanted one to find metal with an off-the-shelf hobby detector, which only beeps through a headphone jack.</dd></div>
+      <div><dt>What I did</dt><dd>I measured the test circuit I was given, found it swung outside what the ESP32 can read, and redesigned it with three resistors. Then I wrote the ESP32 code that decides "metal" or "no metal". A teammate passed the result to the robot, and it ran at a showcase the next day.</dd></div>
+      <div><dt>What I learned</dt><dd>Measure the real signal before trusting a circuit on paper.</dd></div>
+    </dl>
+    <section>
+      <h2>How it came together</h2>
+      <div class="hero two">
+        <figure><video controls preload="none" playsinline poster="../files/media/skylark/humanoid-demo-poster.jpg"><source src="../files/media/skylark/humanoid-demo.mp4" type="video/mp4"></video><figcaption>Showcase demo: the robot sweeps the detector over a target and says when it finds metal.</figcaption></figure>
+        <figure><img src="../files/media/skylark/detector-esp32.jpg" alt="Hobby metal detector control box with a cable to a small breadboard and an ESP32 board on top." loading="lazy"><figcaption>The detector's headphone output, into a small interface board, into an ESP32.</figcaption></figure>
+      </div>
+      <ol class="steps">
+        <li><img src="../files/media/skylark/control-box.jpg" alt="Front of a Bounty Hunter metal detector control box with a needle meter and two knobs." loading="lazy"><div class="txt"><h3>The ask</h3><p>A hobby metal detector only beeps. I was given a test circuit for reading that beep from its headphone jack into an ESP32.</p></div></li>
+        <li><img src="../files/media/skylark/detector-pcb.jpg" alt="The detector's green circuit board, opened up, with potentiometers and op-amps." loading="lazy"><div class="txt"><h3>Measure first</h3><p>The capacitor-coupled interface swung from <b>−1.9 to +4.3 V</b>. The ESP32's input only takes 0 to 3.3 V.</p></div></li>
+        <li><img src="../files/media/skylark/esp32.jpg" alt="ESP32 development board on a breadboard with its blue power LED on." loading="lazy"><div class="txt"><h3>Redesign</h3><p>Three resistors: 100 kΩ in from the detector and a 10 kΩ / 10 kΩ divider from 3.3 V. The signal now sits at <b>1.35 to 1.66 V</b>. Tested with and without metal.</p></div></li>
+        <li><div class="txt"><h3>Detect, then demo</h3><p>The ESP32 averages 10 ms windows and calls "metal" after two in a row drop below 1.45 V. A teammate relayed it to the robot over Wi-Fi. It ran at a showcase the next day.</p></div></li>
+      </ol>
+    </section>
+
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Pranav Tirumalai</span>
+    <span><a href="mailto:patiruma@gmail.com">patiruma@gmail.com</a> · <a href="https://www.linkedin.com/in/pranav-tirumalai" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+  </div>
+</footer>
+</body>
+</html>
