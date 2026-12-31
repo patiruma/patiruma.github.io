@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Krabby Patty Maker · Pranav Tirumalai</title>
-  <meta name="description" content="A SpongeBob cooking game built for ME218A at Stanford.">
+  <meta name="description" content="A SpongeBob-themed cooking game built in about 5 days for ME218A at Stanford.">
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+  <link rel="stylesheet" href="../assets/theme-krabby.css">
 </head>
-<body>
+<body class="theme-krabby">
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../index.html">Pranav Tirumalai</a>
@@ -22,36 +24,148 @@
 <main>
   <div class="wrap">
     <p class="crumb"><a href="../index.html">← All projects</a></p>
-    <div class="page-head">
-      <h1>Krabby Patty Maker</h1>
-      <ul class="chips"><li>ME218A, Stanford</li><li>Fall 2026</li><li>Team of 2</li><li>PIC32</li><li>4 servos · 4 IR sensors · 4 LED matrices</li><li>~15 playtesters</li></ul>
+
+    <div class="kp-hero">
+      <div class="kp-text">
+        <div class="page-head">
+          <h1>Krabby Patty Maker</h1>
+          <p class="actions">
+            <a class="button" href="https://patiruma-netizen.github.io/krabby_patty_maker/" target="_blank" rel="noopener">Full project site ↗</a>
+            <span class="sub">Playtests, schematic, code, and state diagrams</span>
+          </p>
+        </div>
+        <div class="wdl3 stacked">
+          <section>
+            <h2>What it was</h2>
+            <ul>
+              <li><b>SpongeBob-themed cooking game</b></li>
+              <li>Players <b>add ingredient tokens, match the heat dial, and season</b>, all on a clock</li>
+              <li>Winners get <b>a treat</b> (originally a gummy Krabby Patty)</li>
+            </ul>
+          </section>
+          <section>
+            <h2>What I did</h2>
+            <ul>
+              <li><b>Owned circuits and firmware:</b> bare-metal C code on a PIC32 microcontroller</li>
+              <li><b>Built, tested, and refined the circuit</b> (sensors, display, potentiometer, servos, buzzer, etc.); <b>labeled and documented</b> wiring for ~140 connections</li>
+              <li><b>Integrated the circuit</b> with my teammate's laser-cut enclosure and 3D-printed slide: rerouted and extended wiring, tuned the IR sensors, retested</li>
+            </ul>
+          </section>
+          <section>
+            <h2>What I learned</h2>
+            <ul>
+              <li><b>Labeled wires and detailed build notes</b> are valuable references, well worth the investment</li>
+              <li><b>With hardware, expect things to go wrong:</b> even moving a circuit into an enclosure can introduce new faults to debug</li>
+              <li><b>Breadboards work for testing,</b> but PCBs and solder are a must for robustness</li>
+              <li><b>Electromechanical devices stopped being intimidating:</b> I started seeing how the ones around me work, and how I could tinker with them</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <figure class="kp-fig">
+        <div class="kp-view" role="group" aria-label="Picture">
+          <button type="button" aria-pressed="true" data-src="../files/media/krabby-patty/hero-cad-decorated.jpg" data-cap="CAD model, dressed in the labels we used." data-alt="CAD model of the Krabby Patty Maker in Duron brown, with the real labels: the Krabby Patty Maker logo on the hood, the LED matrix, Insert Ingredients Below, four shaped token openings, Order Up! above the treat slide, three servo dials in the open bay, a pan on a burner, and the start button and heat knob on the base.">CAD model</button>
+          <button type="button" aria-pressed="false" data-src="../files/media/krabby-patty/hero-photo.jpg" data-cap="The finished machine." data-alt="Photo of the finished Krabby Patty Maker: a Duron cabinet with a hood, the logo, a pineapple on the roof, a red LED matrix, four token openings, three servo dials, a yellow pan and 3D-printed figures.">Real machine</button>
+        </div>
+        <img src="../files/media/krabby-patty/hero-cad-decorated.jpg" width="1088" height="1326" alt="CAD model of the Krabby Patty Maker in Duron brown, with the real labels: the Krabby Patty Maker logo on the hood, the LED matrix, Insert Ingredients Below, four shaped token openings, Order Up! above the treat slide, three servo dials in the open bay, a pan on a burner, and the start button and heat knob on the base.">
+        <figcaption>CAD model, dressed in the labels we used.</figcaption>
+      </figure>
     </div>
-    <dl class="wdl">
-      <div><dt>What it was</dt><dd>A SpongeBob cooking game for ME218 at Stanford. You're the fry cook: add real ingredient tokens, match the heat with a knob, season, and beat the clock. Finish with fewer than 5 strikes and the machine serves you a gummy Krabby Patty.</dd></div>
-      <div><dt>What I did</dt><dd>All the electronics and C firmware. My teammate did the CAD, laser cutting and assembly of the enclosure, the slide and the dispenser.</dd></div>
-      <div><dt>What I learned</dt><dd>Give servos their own power supply. And playtesters find the confusing parts you can't see after building it.</dd></div>
-    </dl>
-    <div class="hero two">
-      <figure><img src="../files/media/krabby-patty/hero-photo.jpg" alt="The Krabby Patty Maker: a wooden cabinet with a scrolling LED display, four ingredient slots, two temperature dials, a timer dial, a heat knob and a start button." style="max-height:640px;object-fit:contain"><figcaption>The finished machine.</figcaption></figure>
-      <figure><a href="https://patiruma-netizen.github.io/krabby_patty_maker/" target="_blank" rel="noopener"><img src="../files/media/krabby-patty/catch-poster.jpg" alt="A player catching the gummy Krabby Patty at the end of a game." loading="lazy"></a><figcaption>Watch full games on the project site ↗</figcaption></figure>
-    </div>
+
     <section>
-      <h2>Details</h2>
-      <ul class="tight">
-        <li><b>All the electronics and C firmware</b>: five state machines on the PIC32 driving 4 servos, 4 IR sensors, 4 LED matrices, a buzzer and a heat knob.</li>
-        <li><b>Fixed where ~15 playtesters got stuck</b>: clearer prompts, timeouts, wrong-ingredient strikes and a shorter cook phase.</li>
-        <li><b>Debugged the hardware</b>: gave the servos their own supply to stop board resets, and traced erratic servos after transport to a faulty ground wire.</li>
-      </ul>
-      <p style="margin-top:18px"><a class="button" href="https://patiruma-netizen.github.io/krabby_patty_maker/" target="_blank" rel="noopener">Full project site ↗</a></p>
-      <p class="sub" style="margin-top:8px">Schematic, state diagrams, pseudocode, code and a step-through of a game.</p>
+      <h2>Behind the panel</h2>
+      <div class="split">
+        <figure><img src="../files/media/krabby-patty/wiring.jpg" alt="Inside the cabinet: dozens of wires labeled with blue tape running to the sensors, servos and displays." loading="lazy"></figure>
+        <dl class="specs">
+          <div><dt>Brain</dt><dd><ul class="parts"><li>PIC32 microcontroller <span>running 5 state machines</span></li></ul></dd></div>
+          <div><dt>Inputs</dt><dd><ul class="parts">
+            <li><b class="q">4×</b> IR sensors <span>one per ingredient slot</span></li>
+            <li>Heat knob <span>potentiometer</span></li>
+            <li>Seasoning button</li>
+            <li>Start button</li>
+          </ul></dd></div>
+          <div><dt>Outputs</dt><dd><ul class="parts">
+            <li><b class="q">4×</b> servos <span>game timer, 2 heat dials, dispenser</span></li>
+            <li><b class="q">4×</b> LED matrices <span>chained</span></li>
+            <li>Buzzer</li>
+          </ul></dd></div>
+          <div><dt>Power</dt><dd><ul class="parts">
+            <li>5 V and 3.3 V <span>everything else</span></li>
+            <li>Separate 5 V <span>servos</span></li>
+          </ul></dd></div>
+          <div><dt>Wiring</dt><dd><ul class="parts"><li><b class="q">~140</b> hand-labeled connections</li></ul></dd></div>
+        </dl>
+      </div>
     </section>
+
+    <section>
+      <h2>What playtesters changed</h2>
+      <p class="sub">~15–20 people played v0 at the showcase while I took notes.</p>
+      <div class="split wide-left">
+        <div class="fixes">
+          <div class="fixes-head"><span>What happened</span><span>What I changed</span></div>
+          <div><span>The patty fit in the bun slot</span><span>3D-printed tokens that only fit their own slot, plus a strike for the wrong ingredient</span></div>
+          <div><span>Gummies hit the floor: nobody knew the game was over</span><span>A clear "DONE!" message before the treat drops</span></div>
+          <div><span>Players were unsure what to do, or got bored</span><span><ul>
+            <li>Faster scrolling text</li>
+            <li>Timeout prompts</li>
+            <li>A more engaging follow-the-dial cooking stage</li>
+            <li>A multi-press seasoning prompt</li>
+          </ul></span></div>
+          <div><span>Games could start with the heat still on</span><span>The game won't start until the heat is off</span></div>
+        </div>
+        <figure><a href="https://patiruma-netizen.github.io/krabby_patty_maker/" target="_blank" rel="noopener"><img src="../files/media/krabby-patty/catch-poster.jpg" alt="A player catching the gummy Krabby Patty at the end of a game." loading="lazy"></a><figcaption>Watch full games on the project site ↗</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Bugs worth remembering</h2>
+      <div class="bugs">
+        <dl>
+          <div><dt>Issue</dt><dd>The display spazzed, sensors became possessed, and the chip wouldn't program when all servos were on the same supply as everything else</dd></div>
+          <div><dt>Cause</dt><dd>The servos drew more current than the single supply could provide</dd></div>
+          <div><dt>Fix</dt><dd><b>A separate power supply for the servos</b></dd></div>
+        </dl>
+        <dl>
+          <div><dt>Issue</dt><dd>A game that worked before the drive home arrived with servos jittering at every button press, plus other seemingly random faults</dd></div>
+          <div><dt>Cause</dt><dd>A multimeter continuity test showed a shared ground wire only conducted when bent a certain way</dd></div>
+          <div><dt>Fix</dt><dd><b>Replaced the ground wire and added redundant backups</b></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section>
+      <h2>After the deadline</h2>
+      <ul class="story">
+        <li>Demo day ended the project for most of the class, but playtesters had found several holes and I wanted to build something I was proud of, so <b>I took the game home</b> to keep working on it.</li>
+        <li>It arrived with jittering servos and other malfunctioning parts. I checked every connection against my wiring notes, then <b>found and replaced the faulty ground wire</b>.</li>
+        <li><b>3–4 more days:</b> new 3D-printed tokens, firmware improvements, a quick trip to the lab to resolder a snapped joint, and a night cleaning up wiring with my friends' karaoke in the background.</li>
+        <li><b>~15 more playtests</b> in my apartment lounge and with family.</li>
+        <li><b>The payoff:</b> I came out far more comfortable with real circuits. The next week, my first at Skylark, I breadboarded, soldered and tested a <a href="skylark-metal-detector.html">metal detector circuit for a humanoid robot</a>.</li>
+      </ul>
+    </section>
+
+    <p><a class="button" href="https://patiruma-netizen.github.io/krabby_patty_maker/" target="_blank" rel="noopener">Full project site ↗</a></p>
   </div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <span>Pranav Tirumalai</span>
-    <span><a href="mailto:patiruma@gmail.com">patiruma@gmail.com</a> · <a href="https://www.linkedin.com/in/pranav-tirumalai" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+    <span><a href="mailto:patirumalai@gmail.com">patirumalai@gmail.com</a> · <a href="https://www.linkedin.com/in/pranav-tirumalai" target="_blank" rel="noopener">LinkedIn ↗</a></span>
   </div>
 </footer>
+<script>
+(function () {
+  var f = document.querySelector(".kp-fig"); if (!f) return;
+  var img = f.querySelector("img"), cap = f.querySelector("figcaption");
+  var bs = Array.prototype.slice.call(f.querySelectorAll(".kp-view button"));
+  new Image().src = bs[1].getAttribute("data-src");
+  bs.forEach(function (b) { b.addEventListener("click", function () {
+    bs.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+    img.src = b.getAttribute("data-src"); img.alt = b.getAttribute("data-alt"); cap.textContent = b.getAttribute("data-cap");
+  }); });
+})();
+</script>
 </body>
 </html>
