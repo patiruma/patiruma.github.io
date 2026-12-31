@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Metal detector for a humanoid · Pranav Tirumalai</title>
-  <meta name="description" content="An interface that lets a humanoid robot use a hobby metal detector.">
+  <title>Metal Detector · Pranav Tirumalai</title>
+  <meta name="description" content="Reading an off-the-shelf metal detector's signal into an ESP32 so a humanoid robot could detect metal.">
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/theme-skylark.css">
 </head>
-<body>
+<body class="theme-skylark">
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../index.html">Pranav Tirumalai</a>
@@ -22,29 +23,132 @@
 <main>
   <div class="wrap">
     <p class="crumb"><a href="../index.html">← All projects</a></p>
-    <div class="page-head">
-      <h1>Metal detector for a humanoid</h1>
-      <ul class="chips"><li>Skylark Robotics</li><li>Nov 2026 – present</li><li>ESP32</li><li>Signal conditioning</li></ul>
-    </div>
-    <dl class="wdl">
-      <div><dt>What it was</dt><dd>Skylark Robotics builds humanoid robots. They wanted one to find metal with an off-the-shelf hobby detector, which only beeps through a headphone jack.</dd></div>
-      <div><dt>What I did</dt><dd>I measured the test circuit I was given, found it swung outside what the ESP32 can read, and redesigned it with three resistors. Then I wrote the ESP32 code that decides "metal" or "no metal". A teammate passed the result to the robot, and it ran at a showcase the next day.</dd></div>
-      <div><dt>What I learned</dt><dd>Measure the real signal before trusting a circuit on paper.</dd></div>
-    </dl>
-    <section>
-      <h2>How it came together</h2>
-      <div class="hero two">
-        <figure><video controls preload="none" playsinline poster="../files/media/skylark/humanoid-demo-poster.jpg"><source src="../files/media/skylark/humanoid-demo.mp4" type="video/mp4"></video><figcaption>Showcase demo: the robot sweeps the detector over a target and says when it finds metal.</figcaption></figure>
-        <figure><img src="../files/media/skylark/detector-esp32.jpg" alt="Hobby metal detector control box with a cable to a small breadboard and an ESP32 board on top." loading="lazy"><figcaption>The detector's headphone output, into a small interface board, into an ESP32.</figcaption></figure>
+
+    <div class="proj-hero">
+      <div>
+        <div class="page-head">
+          <p class="sl-pill">Skylark Robotics · Humanoids Summit 2026</p>
+          <h1>Metal Detector</h1>
+        </div>
+        <div class="wdl3 stacked">
+          <section>
+            <h2>What it was</h2>
+            <ul>
+              <li><b>Metal detection signal broadcast to a humanoid robot</b> over Wi-Fi</li>
+              <li><b>Intercepted an off-the-shelf detector's signal</b> through its headphone jack and turned the voltages into a "metal / no metal" signal for the robot</li>
+              <li>Demoed live at <b>Humanoids Summit Silicon Valley 2026</b> the next day</li>
+            </ul>
+          </section>
+          <section>
+            <h2>What I did</h2>
+            <ul>
+              <li><b>Disassembled the detector and characterized its output,</b> then built a three-resistor network to bring the signal into the ESP32 microcontroller's input range</li>
+              <li><b>Cut, soldered, and connected AUX cables</b> to carry the detector's raw signal into the resistor network</li>
+              <li><b>Wrote the detection logic and verified it:</b> the circuit reliably reported metal vs. no metal; a teammate relayed the signal to the robot over Wi-Fi</li>
+            </ul>
+          </section>
+          <section>
+            <h2>What I learned</h2>
+            <ul>
+              <li><b>Measure the real signal</b> before trusting a circuit on paper</li>
+              <li><b>If time allows, take the device apart:</b> seeing inside the detector showed me how the sensor, speaker, and AUX output were wired together</li>
+              <li><b>Soldering takes practice and patience</b></li>
+            </ul>
+          </section>
+        </div>
       </div>
-      <ol class="steps">
-        <li><img src="../files/media/skylark/control-box.jpg" alt="Front of a Bounty Hunter metal detector control box with a needle meter and two knobs." loading="lazy"><div class="txt"><h3>The ask</h3><p>A hobby metal detector only beeps. I was given a test circuit for reading that beep from its headphone jack into an ESP32.</p></div></li>
-        <li><img src="../files/media/skylark/detector-pcb.jpg" alt="The detector's green circuit board, opened up, with potentiometers and op-amps." loading="lazy"><div class="txt"><h3>Measure first</h3><p>The capacitor-coupled interface swung from <b>−1.9 to +4.3 V</b>. The ESP32's input only takes 0 to 3.3 V.</p></div></li>
-        <li><img src="../files/media/skylark/esp32.jpg" alt="ESP32 development board on a breadboard with its blue power LED on." loading="lazy"><div class="txt"><h3>Redesign</h3><p>Three resistors: 100 kΩ in from the detector and a 10 kΩ / 10 kΩ divider from 3.3 V. The signal now sits at <b>1.35 to 1.66 V</b>. Tested with and without metal.</p></div></li>
-        <li><div class="txt"><h3>Detect, then demo</h3><p>The ESP32 averages 10 ms windows and calls "metal" after two in a row drop below 1.45 V. A teammate relayed it to the robot over Wi-Fi. It ran at a showcase the next day.</p></div></li>
-      </ol>
+      <figure class="proj-fig">
+        <video controls preload="none" playsinline poster="../files/media/skylark/humanoid-demo-poster.jpg"><source src="../files/media/skylark/humanoid-demo.mp4" type="video/mp4"></video>
+        <figcaption>Demo (sound on): the robot sweeps the detector over a target and announces "metal detected."</figcaption>
+      </figure>
+    </div>
+
+    <section>
+      <h2>Circuit insight</h2>
+      <p class="sub">The ESP32 can only read 0–3.3 V. The initial circuit I was given swung far past both ends.</p>
+      <div class="vwin" role="img" aria-label="Schematic chart. The ESP32's safe input range is 0 to 3.3 volts. The initial circuit's signal swung past both ends of that range. The redesign's signal sits safely inside it, near the middle.">
+        <p class="key" aria-hidden="true"><i></i>Shaded band: what the ESP32 can safely read (0–3.3 V)</p>
+        <div class="row" aria-hidden="true">
+          <div class="lab">Initial circuit</div>
+          <div class="track"><div class="safe"></div><div class="sig bad" style="left:3%;width:92%"></div></div>
+          <div class="verdict bad">✕ Past both ends</div>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="lab">My redesign</div>
+          <div class="track"><div class="safe"></div><div class="sig good" style="left:45%;width:6%"></div></div>
+          <div class="verdict good">✓ Safely inside</div>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div></div>
+          <div class="axis"><span style="left:25%">0 V</span><span style="left:75%">3.3 V</span></div>
+          <div></div>
+        </div>
+      </div>
     </section>
 
+    <section>
+      <h2>Behind the box</h2>
+      <div class="split">
+        <div>
+          <figure class="circuit">
+            <svg viewBox="0 0 450 236" role="img" aria-label="Schematic: the detector's audio output goes through a large resistor to a node. Two smaller resistors connect that node to 3.3 volts and to ground. The node feeds the ESP32's analog input.">
+              <circle class="dot" cx="50" cy="120" r="5"/>
+              <text class="m" x="50" y="146" text-anchor="middle">Detector</text>
+              <text class="m" x="50" y="161" text-anchor="middle">audio out</text>
+              <path class="w" d="M55 120 H84"/>
+              <path class="r" d="M84 120 l5 -9 l10 18 l10 -18 l10 18 l10 -18 l10 18 l5 -9"/>
+              <path class="w" d="M144 120 H240"/>
+              <text x="114" y="98" text-anchor="middle">large resistor</text>
+              <path class="w" d="M240 120 V96"/>
+              <path class="r" d="M240 96 l-9 -5 l18 -10 l-18 -10 l18 -10 l-18 -10 l18 -10 l-9 -5"/>
+              <path class="w" d="M240 36 V26 M226 26 H254"/>
+              <text x="240" y="16" text-anchor="middle">3.3 V</text>
+              <text class="m" x="258" y="70">smaller resistor</text>
+              <path class="w" d="M240 120 V144"/>
+              <path class="r" d="M240 144 l-9 5 l18 10 l-18 10 l18 10 l-18 10 l18 10 l-9 5"/>
+              <path class="w" d="M240 204 V212 M224 212 H256 M230 218 H250 M236 224 H244"/>
+              <text class="m" x="258" y="180">smaller resistor</text>
+              <circle class="dot" cx="240" cy="120" r="4"/>
+              <path class="w" d="M240 120 H330"/>
+              <rect class="box" x="330" y="94" width="112" height="52" rx="8"/>
+              <text x="386" y="116" text-anchor="middle">ESP32</text>
+              <text class="m" x="386" y="133" text-anchor="middle">analog input</text>
+            </svg>
+            <figcaption>Simplified interface: a large series resistor shrinks the detector's swing; two smaller resistors center it mid-range.</figcaption>
+          </figure>
+          <dl class="specs">
+            <div><dt>Sensor</dt><dd>Bounty Hunter metal detector</dd></div>
+            <div><dt>Interface</dt><dd>A large series resistor, plus two smaller resistors that center the signal</dd></div>
+            <div><dt>Brain</dt><dd>ESP32</dd></div>
+            <div><dt>Logic</dt><dd>"Metal" below a set threshold, with hysteresis so it doesn't flicker</dd></div>
+            <div><dt>Link</dt><dd><b>Wi-Fi to the robot (teammate's part)</b></dd></div>
+          </dl>
+        </div>
+        <figure><img src="../files/media/skylark/detector-esp32.jpg" alt="Metal detector control box with a cable to a small breadboard and an ESP32 board on top." loading="lazy"><figcaption>Headphone output → interface board → ESP32.</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>How it came together</h2>
+      <ul class="story">
+        <li><b>Learned the detector:</b> what each knob and mode does, and which contacts on the headphone jack carry the signal and ground.</li>
+        <li><b>Measured the raw output:</b> near zero at rest, with a large AC swing whenever it found metal.</li>
+        <li><b>Built the initial circuit I was given</b> and measured it at the ESP32 pin: a large AC swing, past both ends of the safe input range.</li>
+        <li><b>Redesigned it with three resistors</b> and measured again: a small swing, centered safely inside the range.</li>
+        <li><b>Tested with and without metal,</b> then soldered and cleaned up the wiring.</li>
+        <li><b>Humanoids Summit:</b> a teammate relayed the signal to the robot over Wi-Fi, and it detected metal live at the conference the next day.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Photos</h2>
+      <div class="gallery">
+        <figure><img src="../files/media/skylark/control-box.jpg" alt="Front of the metal detector control box with a needle meter and two knobs." loading="lazy"><figcaption>The detector's controls.</figcaption></figure>
+        <figure><img src="../files/media/skylark/detector-pcb.jpg" alt="The detector's green circuit board, opened up, with potentiometers and op-amps." loading="lazy"><figcaption>Inside the detector.</figcaption></figure>
+      </div>
+    </section>
+
+    <p class="sub">Also at Skylark: <a href="skylark-tactile.html">rebuilding an open-source tactile sensor for robot grippers →</a></p>
   </div>
 </main>
 <footer class="site-footer">

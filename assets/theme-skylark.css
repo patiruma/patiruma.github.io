@@ -1,0 +1,46 @@
+/* Skylark theme for the Skylark project pages (body.theme-skylark).
+   Modeled on skylarklabs.ai: near-black background with a faint violet glow, Inter text,
+   JetBrains Mono uppercase labels, a violet-to-pink gradient title, glassy cards with hairline borders.
+   Always dark, like the company site. Content stays plain and readable. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap");
+
+.theme-skylark {
+  --bg: #050507; --surface: #0e0d14; --surface-2: #16141f; --ink: #f2f1f7; --ink-2: #a9a5b8; --line: rgba(255, 255, 255, .1);
+  --accent: #a78bfa; --accent-ink: #c4b5fd;
+  --violet: #8b5cf6; --pink: #e879f9; --rose: #fda4af;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --sl-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --vw-safe: #34d399; --vw-bad: #fb923c; --vw-good: #34d399;
+  color-scheme: dark;
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse 70% 420px at 75% -60px, rgba(139, 92, 246, .2), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+/* Header and footer: dark glass bar with a hairline */
+.theme-skylark .site-header { background: rgba(14, 13, 20, .85); border-bottom: 1px solid var(--line); }
+.theme-skylark .brand { color: #fff; }
+.theme-skylark .nav a { color: var(--ink-2); }
+.theme-skylark .nav a:hover { color: #fff; }
+.theme-skylark .site-footer { border-top: 1px solid var(--line); background: rgba(14, 13, 20, .6); }
+
+/* Eyebrow pill, like the site's "Explore ..." chip */
+.sl-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 5px 12px; border: 1px solid rgba(139, 92, 246, .45); border-radius: 999px;
+  background: rgba(139, 92, 246, .08); color: var(--accent-ink); font: 600 11.5px/1.4 var(--sl-mono, var(--mono)); letter-spacing: .12em; text-transform: uppercase; }
+.sl-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); }
+
+/* Title: violet-to-pink gradient text */
+.theme-skylark h1 { font-weight: 700; letter-spacing: -.02em; font-size: clamp(34px, 6vw, 50px);
+  background: linear-gradient(135deg, #c4b5fd 0%, var(--pink) 60%, var(--rose) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.theme-skylark main section > h2 { font-weight: 650; letter-spacing: -.01em; color: #fff; }
+.theme-skylark main section > h2::after { background: linear-gradient(90deg, var(--accent), var(--pink)); }
+
+/* Cards: glassy, hairline border, violet top edge, mono labels */
+.theme-skylark .wdl3 > section { background: rgba(255, 255, 255, .03); border: 1px solid var(--line); border-top: 2px solid var(--violet); }
+.theme-skylark .wdl3 > section > h2, .theme-skylark .specs dt { font-family: var(--sl-mono); font-weight: 600; font-size: 11.5px; letter-spacing: .12em; color: var(--accent-ink); }
+.theme-skylark .wdl3 li::marker { color: var(--pink); }
+.theme-skylark figure img, .theme-skylark figure video, .theme-skylark .circuit svg { border-radius: var(--radius); border: 1px solid var(--line); }
+.theme-skylark .story li::before { border-color: var(--pink); }
+
+@media (forced-colors: active) { .theme-skylark h1 { background: none; color: CanvasText; } }
+@media print { .theme-skylark { background-image: none; } }
