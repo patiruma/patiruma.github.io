@@ -5,7 +5,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap");
 
 .theme-skylark {
-  --bg: #050507; --surface: #0e0d14; --surface-2: #16141f; --ink: #f2f1f7; --ink-2: #a9a5b8; --line: rgba(255, 255, 255, .1);
+  --bg: #08070c; --surface: #12101a; --surface-2: #1a1724; --ink: #f2f1f7; --ink-2: #c6c2d4; --line: rgba(255, 255, 255, .13);
   --accent: #a78bfa; --accent-ink: #c4b5fd;
   --violet: #8b5cf6; --pink: #e879f9; --rose: #fda4af;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -36,8 +36,17 @@
 .theme-skylark main section > h2::after { background: linear-gradient(90deg, var(--accent), var(--pink)); }
 
 /* Cards: glassy, hairline border, violet top edge, mono labels */
-.theme-skylark .wdl3 > section { background: rgba(255, 255, 255, .03); border: 1px solid var(--line); border-top: 2px solid var(--violet); }
-.theme-skylark .wdl3 > section > h2, .theme-skylark .specs dt { font-family: var(--sl-mono); font-weight: 600; font-size: 11.5px; letter-spacing: .12em; color: var(--accent-ink); }
+.theme-skylark .wdl3 > section { background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--violet); padding: 16px 18px 12px; }
+.theme-skylark .wdl3 > section > h2, .theme-skylark .specs dt { font-family: var(--sl-mono); font-weight: 600; font-size: 12.5px; letter-spacing: .06em; color: var(--accent-ink); }
+.theme-skylark .wdl3 > section > h2 { margin-bottom: 10px; }
+
+/* Readability on dark: brighter body text, a bit larger and looser, softer bold so leads don't glare */
+.theme-skylark { line-height: 1.65; }
+.theme-skylark .wdl3 li { font-size: 15.5px; line-height: 1.55; margin-bottom: 9px; color: var(--ink-2); }
+.theme-skylark b, .theme-skylark strong { color: #fff; font-weight: 600; }
+.theme-skylark .specs dd, .theme-skylark .story li { color: var(--ink-2); }
+.theme-skylark .specs dd { font-size: 15.5px; }
+.theme-skylark .sub, .theme-skylark figcaption { color: var(--ink-2); }
 .theme-skylark .wdl3 li::marker { color: var(--pink); }
 .theme-skylark figure img, .theme-skylark figure video, .theme-skylark .circuit svg { border-radius: var(--radius); border: 1px solid var(--line); }
 .theme-skylark .story li::before { border-color: var(--pink); }

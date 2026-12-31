@@ -27,14 +27,14 @@
     <div class="proj-hero">
       <div>
         <div class="page-head">
-          <p class="sl-pill">Skylark Robotics · Humanoids Summit 2026</p>
+          <p class="sl-pill">Skylark Labs · Humanoids Summit 2026</p>
           <h1>Metal Detector</h1>
         </div>
         <div class="wdl3 stacked">
           <section>
             <h2>What it was</h2>
             <ul>
-              <li><b>Metal detection signal broadcast to a humanoid robot</b> over Wi-Fi</li>
+              <li><b>Metal detection signal broadcast to a humanoid robot</b> over Wi&#8209;Fi</li>
               <li><b>Intercepted an off-the-shelf detector's signal</b> through its headphone jack and turned the voltages into a "metal / no metal" signal for the robot</li>
               <li>Demoed live at <b>Humanoids Summit Silicon Valley 2026</b> the next day</li>
             </ul>
@@ -44,7 +44,7 @@
             <ul>
               <li><b>Disassembled the detector and characterized its output,</b> then built a three-resistor network to bring the signal into the ESP32 microcontroller's input range</li>
               <li><b>Cut, soldered, and connected AUX cables</b> to carry the detector's raw signal into the resistor network</li>
-              <li><b>Wrote the detection logic and verified it:</b> the circuit reliably reported metal vs. no metal; a teammate relayed the signal to the robot over Wi-Fi</li>
+              <li><b>Set up the detection logic and verified it:</b> the circuit reliably reported metal vs. no metal; a teammate relayed the signal to the robot over Wi&#8209;Fi</li>
             </ul>
           </section>
           <section>
@@ -121,7 +121,7 @@
             <div><dt>Interface</dt><dd>A large series resistor, plus two smaller resistors that center the signal</dd></div>
             <div><dt>Brain</dt><dd>ESP32</dd></div>
             <div><dt>Logic</dt><dd>"Metal" below a set threshold, with hysteresis so it doesn't flicker</dd></div>
-            <div><dt>Link</dt><dd><b>Wi-Fi to the robot (teammate's part)</b></dd></div>
+            <div><dt>Link</dt><dd><b>Wi&#8209;Fi to the robot (teammate's part)</b></dd></div>
           </dl>
         </div>
         <figure><img src="../files/media/skylark/detector-esp32.jpg" alt="Metal detector control box with a cable to a small breadboard and an ESP32 board on top." loading="lazy"><figcaption>Headphone output → interface board → ESP32.</figcaption></figure>
@@ -136,7 +136,7 @@
         <li><b>Built the initial circuit I was given</b> and measured it at the ESP32 pin: a large AC swing, past both ends of the safe input range.</li>
         <li><b>Redesigned it with three resistors</b> and measured again: a small swing, centered safely inside the range.</li>
         <li><b>Tested with and without metal,</b> then soldered and cleaned up the wiring.</li>
-        <li><b>Humanoids Summit:</b> a teammate relayed the signal to the robot over Wi-Fi, and it detected metal live at the conference the next day.</li>
+        <li><b>Humanoids Summit:</b> a teammate relayed the signal to the robot over Wi&#8209;Fi, and it detected metal live at the conference the next day.</li>
       </ul>
     </section>
 
