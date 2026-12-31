@@ -1,55 +1,52 @@
 /* Skylark theme for the Skylark project pages (body.theme-skylark).
-   Modeled on skylarklabs.ai: near-black background with a faint violet glow, Inter text,
-   JetBrains Mono uppercase labels, a violet-to-pink gradient title, glassy cards with hairline borders.
-   Always dark, like the company site. Content stays plain and readable. */
+   Light version (Dec 31): the dark copy of skylarklabs.ai was hard to read, so the body is light
+   and the Skylark feel comes from a dark header/footer bar, Inter + JetBrains Mono labels,
+   a violet-to-pink gradient title, an eyebrow pill, and violet accents. Always light. */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap");
 
 .theme-skylark {
-  --bg: #08070c; --surface: #12101a; --surface-2: #1a1724; --ink: #f2f1f7; --ink-2: #c6c2d4; --line: rgba(255, 255, 255, .13);
-  --accent: #a78bfa; --accent-ink: #c4b5fd;
-  --violet: #8b5cf6; --pink: #e879f9; --rose: #fda4af;
+  --bg: #fbfaff; --surface: #ffffff; --surface-2: #f4f1fc; --ink: #16131f; --ink-2: #4a4560; --line: #e5e0f0;
+  --accent: #7c3aed; --accent-ink: #6d28d9;
+  --violet: #8b5cf6; --pink: #db2777; --bar: #0b0a10;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --sl-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --vw-safe: #34d399; --vw-bad: #fb923c; --vw-good: #34d399;
-  color-scheme: dark;
+  --vw-safe: #059669; --vw-bad: #c2410c; --vw-good: #047857;
+  color-scheme: light;
+  line-height: 1.65;
   background-color: var(--bg);
-  background-image: radial-gradient(ellipse 70% 420px at 75% -60px, rgba(139, 92, 246, .2), transparent 70%);
+  background-image: radial-gradient(ellipse 70% 380px at 80% -80px, rgba(139, 92, 246, .10), transparent 70%);
   background-repeat: no-repeat;
 }
 
-/* Header and footer: dark glass bar with a hairline */
-.theme-skylark .site-header { background: rgba(14, 13, 20, .85); border-bottom: 1px solid var(--line); }
+/* Header and footer: Skylark's near-black bar */
+.theme-skylark .site-header { background: var(--bar); border-bottom: 0; }
 .theme-skylark .brand { color: #fff; }
-.theme-skylark .nav a { color: var(--ink-2); }
+.theme-skylark .nav a { color: #c9c5d8; }
 .theme-skylark .nav a:hover { color: #fff; }
-.theme-skylark .site-footer { border-top: 1px solid var(--line); background: rgba(14, 13, 20, .6); }
+.theme-skylark .brand:focus-visible, .theme-skylark .nav a:focus-visible { outline-color: #c4b5fd; }
+.theme-skylark .site-footer { background: var(--bar); border-top: 0; color: #c9c5d8; margin-top: 24px; }
+.theme-skylark .site-footer a { color: #fff; }
 
 /* Eyebrow pill, like the site's "Explore ..." chip */
-.sl-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 5px 12px; border: 1px solid rgba(139, 92, 246, .45); border-radius: 999px;
-  background: rgba(139, 92, 246, .08); color: var(--accent-ink); font: 600 11.5px/1.4 var(--sl-mono, var(--mono)); letter-spacing: .12em; text-transform: uppercase; }
+.sl-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 5px 12px; border: 1px solid #d9ccfd; border-radius: 999px;
+  background: #f3eeff; color: var(--accent-ink); font: 600 12px/1.4 var(--sl-mono, var(--mono)); letter-spacing: .08em; text-transform: uppercase; }
 .sl-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); }
 
-/* Title: violet-to-pink gradient text */
+/* Title: violet-to-pink gradient text (darker stops for contrast on light) */
 .theme-skylark h1 { font-weight: 700; letter-spacing: -.02em; font-size: clamp(34px, 6vw, 50px);
-  background: linear-gradient(135deg, #c4b5fd 0%, var(--pink) 60%, var(--rose) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.theme-skylark main section > h2 { font-weight: 650; letter-spacing: -.01em; color: #fff; }
+  background: linear-gradient(135deg, #6d28d9 0%, #a21caf 55%, var(--pink) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.theme-skylark main section > h2 { font-weight: 700; letter-spacing: -.01em; }
 .theme-skylark main section > h2::after { background: linear-gradient(90deg, var(--accent), var(--pink)); }
 
-/* Cards: glassy, hairline border, violet top edge, mono labels */
-.theme-skylark .wdl3 > section { background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--violet); padding: 16px 18px 12px; }
+/* Cards: white, hairline border, violet top edge, mono labels */
+.theme-skylark .wdl3 > section { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--violet); padding: 16px 18px 12px; }
 .theme-skylark .wdl3 > section > h2, .theme-skylark .specs dt { font-family: var(--sl-mono); font-weight: 600; font-size: 12.5px; letter-spacing: .06em; color: var(--accent-ink); }
 .theme-skylark .wdl3 > section > h2 { margin-bottom: 10px; }
-
-/* Readability on dark: brighter body text, a bit larger and looser, softer bold so leads don't glare */
-.theme-skylark { line-height: 1.65; }
-.theme-skylark .wdl3 li { font-size: 15.5px; line-height: 1.55; margin-bottom: 9px; color: var(--ink-2); }
-.theme-skylark b, .theme-skylark strong { color: #fff; font-weight: 600; }
-.theme-skylark .specs dd, .theme-skylark .story li { color: var(--ink-2); }
-.theme-skylark .specs dd { font-size: 15.5px; }
-.theme-skylark .sub, .theme-skylark figcaption { color: var(--ink-2); }
+.theme-skylark .wdl3 li { font-size: 15.5px; line-height: 1.5; margin-bottom: 8px; }
 .theme-skylark .wdl3 li::marker { color: var(--pink); }
+.theme-skylark .specs dd { font-size: 15.5px; }
 .theme-skylark figure img, .theme-skylark figure video, .theme-skylark .circuit svg { border-radius: var(--radius); border: 1px solid var(--line); }
-.theme-skylark .story li::before { border-color: var(--pink); }
+.theme-skylark .story li::before { border-color: var(--accent); }
 
 @media (forced-colors: active) { .theme-skylark h1 { background: none; color: CanvasText; } }
 @media print { .theme-skylark { background-image: none; } }
